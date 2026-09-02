@@ -30,11 +30,7 @@ For Mac, [UTM](https://xanzhu.com/blog/install-ubuntu-utm-apple-silicon) is gene
 Another option is using Docker for development. This is generally not recommended as it does not support Gazebo, so you won't be able to access our simulation. We upload the Docker version on big changes. Ask Fei if you want to try this one out.
 
 # Steps to Follow in Ubuntu
-Congrats! You're in Linux. Hopefully that wasn't too hard, and you didn't have to wipe your drive along the way. Your main interaction with the operating system is through the terminal. Generally, in Subbots documentation and in documentation in general, text denoted `like this` or 
-```
-like this
-``` 
-means you should put it in your terminal to run it.
+Congrats! You're in Linux. Hopefully that wasn't too hard, and you didn't have to wipe your drive along the way. Your main interaction with the operating system is through the terminal.
 
 ## Git command line tools 
 If Git isn't already installed (check with `git`), follow the steps [here.](https://linuxconfig.org/how-to-install-and-configure-git-on-ubuntu-26-04)
