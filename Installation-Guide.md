@@ -45,9 +45,6 @@ Gazebo is a simulation environment which we will be using to test our robot's co
 sudo apt-get install ros-lyrical-ros-gz
 ```
 
-## IDE
-VSCode or one of its derivatives (e.g. Cursor) is generally recommended for development. You can install it on Ubuntu by following [these instructions](https://code.visualstudio.com/docs/setup/linux). 
-
 # ROS2 Index
 The [ROS2 Index](https://docs.ros.org/en/lyrical/index.html) is the main source of information about the framework. To get a solid understanding of ROS2 concepts, follow along the beginner first steps [here](https://docs.ros.org/en/lyrical/First-Steps.html), especially the part about turtlesim. Try making the turtle move in a sinusoidal motion and show a lead!
 
