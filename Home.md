@@ -1,4 +1,3 @@
-# Installation Guide
 This guide acts as a starting point for new developers in order to guide them through the installation of the Ubuntu OS, as well as to help them understand some of the fundamentals of ROS2 and Gazebo.
 
 # Ubuntu 26.04 Installation
