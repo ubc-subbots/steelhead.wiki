@@ -1,4 +1,4 @@
-This guide acts as a starting point for new developers in order to guide them through the installation of the Ubuntu OS, as well as to help them understand some of the fundamentals of ROS2 and Gazebo.
+This wiki acts as a starting point for new developers in order to guide them through the installation of the Ubuntu OS, as well as to help them understand some of the fundamentals of ROS2 and Gazebo.
 
 # Ubuntu 26.04 Installation
 ROS2 and our robot's repository work best on Linux, and for our development work, we will be using Ubuntu 26.04. Choose **ONE** of the options below (listed in descending preference) and follow their instructions (or just use AI...)
