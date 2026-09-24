@@ -1,4 +1,4 @@
-This page acts as a starting point for new developers in order to guide them through the installation of the Ubuntu OS, as well as to help them understand some of the fundamentals of ROS2 and Gazebo. It only applies to the `26.04-lyrical` branch as of now, if you're on Ubuntu 20.04, use the `software-start-here` repo instead.
+This page acts as a starting point for new developers in order to guide them through the installation of the Ubuntu OS, as well as to help them understand some of the fundamentals of ROS2 and Gazebo. If you're on Ubuntu 20.04, use the `software-start-here` repo instead.
 
 # Ubuntu 26.04 Installation
 ROS2 and our robot's repository work best on Linux, and for our development work, we will be using Ubuntu 26.04. Choose **ONE** of the options below (listed in descending preference) and follow their instructions (or just use AI...)
