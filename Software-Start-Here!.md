@@ -3,8 +3,8 @@ This page acts as a starting point for new developers in order to guide them thr
 # Ubuntu 26.04 Installation
 ROS2 and our robot's repository work best on Linux, and for our development work, we will be using Ubuntu 26.04. Choose **ONE** of the options below (listed in descending preference) and follow their instructions.
 
-## Foreword for MacOS and Windows Native Installation
-ROS2 technically has support for MacOS and Windows, but native installation on those platforms is untested by our team, and everything else we use may not be as compatible. We **strongly** recommend using one of the options below if you are able to. If you're up for the challenge, you can try installing everything natively on Mac/Windows, but be advised it will most likely be an uphill battle.
+> [!NOTE]
+> ROS2 technically has support for MacOS and Windows, but native installation on those platforms is untested by our team, and everything else we use may not be as compatible. We **strongly** recommend using one of the options below if you are able to. If you're up for the challenge, you can try installing everything natively on Mac/Windows, but be advised it will most likely be an uphill battle.
 
 ## WSL (Windows only)
 This option has historically had mixed results, with some actively developing on it and some not being able to install it, but it is the least invasive and the easiest to install. Essentially, you're natively emulating the Ubuntu OS on your Windows. Follow the link below and install Ubuntu 26.04.
