@@ -1,4 +1,4 @@
-This page assumes you've done the setup in [Software Start Here!](https://github.com/ubc-subbots/steelhead/wiki/Software-Start-Here) and the instructions in the main repo README.md, and as such have a working ROS2 and Gazebo setup in front of you. It's meant to be an interactive tutorial to get your feet wet in our repo. We also assume that you know the basics of ROS2, such as what a topic or publisher is. The [ROS index](https://docs.ros.org/en/lyrical/First-Steps.html) is useful if you don't.
+This page assumes you've done the setup in [Software Start Here](https://github.com/ubc-subbots/steelhead/wiki/Software-Start-Here) and the instructions in the main repo README.md, and as such have a working ROS2 and Gazebo setup in front of you. It's meant to be an interactive tutorial to get your feet wet in our repo. We also assume that you know the basics of ROS2, such as what a topic or publisher is. The [ROS index](https://docs.ros.org/en/lyrical/First-Steps.html) is useful if you don't.
 
 ## Background Knowledge
 
