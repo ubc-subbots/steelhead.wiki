@@ -17,9 +17,9 @@ Try clicking on the simulation window and using WASD to move the robot around. T
 Since our competition is autonomous though, we're gonna try automating our inputs. To simplify it, let's imagine we need to get the robot to a certain x coordinate while disregarding the other dimensions.
 
 ### Creating a Node
-We need to create a new node to achieve this. While this can be achieved in Python, we prefer using C++ for low level logic. Create a new node under `src/steelhead_controls/src`. You can copy over another node like `hover_at_depth.cpp` to get the C++ template. You'll also need a header file under `src/steelhead_controls/include`.
+We need to create a new node to achieve this. While this can be achieved in Python, we prefer using C++ for low level logic. Create a new node under `src/steelhead_controls/src`. You can copy over the boilerplate code from `src/steelhead_example/src/component_one.cpp` to get started. You'll also need to create a new header file under `src/steelhead_controls/include`.
 
-We're going to need the position of the robot, so make your new node subscribe to the `/steelhead/state` topic. In real life, this would be our position estimation from our localization, but in simulation, it's just the absolute position so we can test systems independently. This message that this topic uses is an [Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message, which means it holds a Pose (which is like position) and Twist (which is like velocity) in space. We're mostly concerned with the Pose for this one.
+We're going to need the position of the robot, so make your new node subscribe to the `/steelhead/state` topic. In real life, this would be our position estimation from our localization, but in simulation, it's just the absolute position so we can test systems independently. This message that this topic uses is an [Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message, which means it holds a Pose (which is like position) and Twist (which is like velocity) in space. We're mostly concerned with the Pose for this one. You'll need to include the header to get the proper class: `#include "nav_msgs/msg/odometry.hpp"`.
 
 ```
 // Your subscription setup might look something like this!
@@ -29,7 +29,7 @@ state_sub_ = this->create_subscription<nav_msgs::msg::Odometry>(
 );
 ```
 
-We also need to broadcast commands to the robot, so make your new node publish to the `/steelhead/controls/hover_adjust`. The hover script subscribes to this topic to move the robot. The message for this topic is of type HoverAdjustment, which is defined in `src/steelhead_interfaces/msg/HoverAdjustment.msg`. It contains a [Wrench](https://docs.ros2.org/latest/api/geometry_msgs/msg/Wrench.html) message (which holds both force and torque) as well as a type. You can set type to PARTIAL for now.
+We also need to broadcast commands to the robot, so make your new node publish to the `/steelhead/controls/hover_adjust`. The hover script subscribes to this topic to move the robot. The message for this topic is of type HoverAdjustment, which is defined in `src/steelhead_interfaces/msg/HoverAdjustment.msg`. It contains a [Wrench](https://docs.ros2.org/latest/api/geometry_msgs/msg/Wrench.html) message (which holds both force and torque) as well as a type. You can set type to PARTIAL for now. Similar to Odometry, we need to include the class definition: `#include "steelhead_interfaces/msg/hover_adjustment.hpp"`.
 
 Now that we have both ends of the system, we need logic to connect them together. Create a new callback function and connect it to your state subscription. This function will run whenever a message is published to the `/steelhead/state` topic, which in our case would be a fixed interval because it's coming from the simulation. In this function, give inputs to the robot until the robot reaches an x distance of 2. Once it has reached it's goal, go in the opposite direction until it goes back to its original x position of 0. Repeat this ad infinitum.
 
@@ -64,9 +64,43 @@ Once you've done that, you need to compile your new node. You can run `colcon bu
 
 Now, you can run your node with `ros2 run steelhead_controls <YOUR_NODE_NAME>`. At this point, the node should be up and running, but since nothing is publishing to `/steelhead/state`, it's essentially dormant. Open another terminal and run `ros2 launch steelhead_bringup gazebo_test_hover_launch.py`. If all went well, here's what it should look like:
 
+https://github.com/user-attachments/assets/9c7d7c11-2ab0-4e86-803c-87ad16a764c9
+
 ### Launching It
 As you can imagine, having to have two terminal instances open is a bit annoying, which is why ROS2 provides launch files. We've been using it to launch the simulation, so try adding your new node to `gazebo_test_hover_launch.py`. You can copy the syntax of the other node launches, and make sure to add it to the launch action in the bottom. After rebuilding, try launching just the simulation script. Your new node should be running alongside it without requiring two open terminals.
 
-### Wrapping Up
+## Wrapping Up
 Congratulations! We hope this was a good way of interacting with the many systems we use at Subbots. Feel free to check the Issues tab to see if any of them pique your interest, but you are also free to suggest something you want to work on to a lead!
 
+## Answer Key
+If you're struggling, try asking for help first, but here's some snippets of my solution. Results may vary, and this probably isn't even the cleanest way of doing it!
+
+```
+    // inside callback
+    steelhead_interfaces::msg::HoverAdjustment adjust;
+    adjust.type = steelhead_interfaces::msg::HoverAdjustment::PARTIAL;
+    if (msg->pose.pose.position.x < 2.0 && msg->pose.pose.position.x > 0.0) {
+        if (goForward) {
+            adjust.input.force.x = 15.0;
+        } else {
+            adjust.input.force.x = -15.0;
+        }
+    } else {
+        if (msg->pose.pose.position.x >= 2.0) {
+            goForward = false;
+            adjust.input.force.x = -15.0;
+        } else if (msg->pose.pose.position.x < 0.0) {
+            goForward = true;
+            adjust.input.force.x = 15.0;
+        }
+    }
+    publisher_->publish(adjust);
+    RCLCPP_INFO(this->get_logger(), "goForward: %i | x-position: %f", goForward, msg->pose.pose.position.x);
+
+    // inside class constructor
+    publisher_ = this->create_publisher<steelhead_interfaces::msg::HoverAdjustment>("/steelhead/controls/hover_adjust", rclcpp::QoS(10));
+
+    subscription_ = this->create_subscription<nav_msgs::msg::Odometry>(
+      "/steelhead/state", 10, std::bind(&OscillateRobot::odometry_callback, this, _1));
+
+```
